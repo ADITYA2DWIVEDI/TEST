@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creators Pathshala &mdash; Learn. Create. Build Your Empire.</title>
+  <meta name="description" content="Creators Pathshala is the premier practical film & creator academy by Nazarbattu Productions. Master filmmaking, acting, scriptwriting & content creation in Dehradun." />
+  <meta name="keywords" content="film school, creator academy, filmmaking, acting, Dehradun, Nazarbattu, content creation, cinematography" />
+  <meta property="og:title" content="Creators Pathshala — Learn. Create. Build Your Empire." />
+  <meta property="og:description" content="The premier practical film & creator academy. Master production, build your brand, and launch a real career." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <style>
+    /* ===== CSS Variables ===== */
+    :root {
+      --bg-base: #fafafc;
+      --surface: rgba(255,255,255,0.75);
+      --surface-solid: #ffffff;
+      --border: rgba(9,9,11,0.08);
+      --border-light: rgba(9,9,11,0.04);
+      --text-main: #09090b;
+      --text-muted: #52525b;
+      --text-light: #a1a1aa;
+      --primary: #09090b;
+      --accent: #f97316;
+      --font-main: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 32px;
+      --radius-xl: 40px;
+      --shadow-sm: 0 4px 12px rgba(0,0,0,0.03);
+      --shadow-md: 0 12px 32px rgba(0,0,0,0.05);
+      --shadow-lg: 0 24px 64px rgba(0,0,0,0.08);
+    }
+
+    /* ===== Reset ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-main);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* ===== Animations ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    @keyframes floatOrb {
+      0%   { transform: translate(0,0) scale(1) rotate(0deg); }
+      50%  { transform: translate(50px,30px) scale(1.1) rotate(5deg); }
+      100% { transform: translate(-20px,60px) scale(0.95) rotate(-5deg); }
+    }
+    @keyframes pulseGlow {
+      0%   { box-shadow: 0 0 0 0 rgba(255,255,255,0.4); }
+      70%  { box-shadow: 0 0 0 20px rgba(255,255,255,0); }
+      100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+    }
+    @keyframes pulseAccent {
+      0%   { box-shadow: 0 0 0 0 rgba(249,115,22,0.4); }
+      70%  { box-shadow: 0 0 0 10px rgba(249,115,22,0); }
+      100% { box-shadow: 0 0 0 0 rgba(249,115,22,0); }
+    }
+    @keyframes marquee {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .animate-up {
+      animation: fadeUp 1.2s cubic-bezier(0.16,1,0.3,1) forwards;
+      opacity: 0;
+    }
+    .animate-scale {
+      animation: scaleIn 1.4s cubic-bezier(0.16,1,0.3,1) forwards;
+      opacity: 0;
+    }
+    .delay-1 { animation-delay: .15s; }
+    .delay-2 { animation-delay: .3s; }
+    .delay-3 { animation-delay: .45s; }
+    .delay-4 { animation-delay: .6s; }
+    .delay-5 { animation-delay: .75s; }
+
+    /* Intersection Observer reveal */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===== Layout ===== */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 48px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ===== Buttons ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 32px;
+      border-radius: 100px;
+      font-weight: 500;
+      font-size: 15px;
+      transition: all .4s cubic-bezier(.16,1,.3,1);
+      cursor: pointer;
+      border: 1px solid transparent;
+      letter-spacing: -.01em;
+      font-family: var(--font-main);
+    }
+    .btn-solid {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(9,9,11,.15);
+    }
+    .btn-solid:hover {
+      background: #000;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 32px rgba(9,9,11,.25);
+    }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .btn-outline:hover {
+      background: #fff;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ===== Animated Mesh Background ===== */
+    .animated-bg {
+      position: fixed; top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      z-index: 0; pointer-events: none; overflow: hidden;
+      background-color: var(--bg-base);
+    }
+    .orb {
+      position: absolute; border-radius: 50%;
+      filter: blur(90px); opacity: .6;
+      animation: floatOrb 25s infinite alternate ease-in-out;
+    }
+    .orb-1 { width: 700px; height: 700px; background: rgba(226,232,255,.8); top: -200px; left: -100px; }
+    .orb-2 { width: 600px; height: 600px; background: rgba(255,235,220,.7); bottom: -100px; right: -100px; animation-delay: -5s; }
+    .orb-3 { width: 500px; height: 500px; background: rgba(240,240,250,.9); top: 40%; left: 50%; transform: translate(-50%,-50%); animation-delay: -12s; }
+    .glass-overlay {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at center, transparent 0%, var(--bg-base) 100%);
+      opacity: .8;
+    }
+    .noise {
+      position: fixed; inset: 0; z-index: 1;
+      pointer-events: none; opacity: .02;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ===== Navbar ===== */
+    .navbar-wrapper {
+      position: fixed; top: 32px; left: 0;
+      width: 100%; z-index: 100;
+      display: flex; justify-content: center;
+      pointer-events: none;
+    }
+    .navbar {
+      pointer-events: auto;
+      background: rgba(255,255,255,.65);
+      backdrop-filter: blur(32px); -webkit-backdrop-filter: blur(32px);
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 100px;
+      padding: 10px 12px 10px 24px;
+      display: flex; align-items: center; gap: 48px;
+      box-shadow: 0 4px 24px rgba(0,0,0,.04), inset 0 1px 0 rgba(255,255,255,.6);
+      width: calc(100% - 96px); max-width: 1080px;
+      justify-content: space-between;
+    }
+    .nav-brand { display: flex; align-items: center; gap: 12px; }
+    .nav-brand-icon {
+      width: 36px; height: 36px; border-radius: 50%; overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,.1);
+    }
+    .nav-brand-text { font-size: 16px; font-weight: 700; letter-spacing: -.04em; }
+    .nav-links { display: flex; gap: 40px; align-items: center; }
+    .nav-link {
+      font-size: 14px; font-weight: 500; color: var(--text-muted);
+      transition: color .3s ease; letter-spacing: -.01em;
+    }
+    .nav-link:hover { color: var(--text-main); }
+    .nav-action {
+      background: var(--primary); padding: 12px 28px;
+      border-radius: 100px; display: flex; align-items: center; gap: 8px;
+      font-size: 14px; font-weight: 500; color: #fff;
+      transition: all .3s ease; cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,.1);
+    }
+    .nav-action:hover {
+      background: #000; transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 8px 24px rgba(0,0,0,.15);
+    }
+
+    /* Mobile menu */
+    .nav-hamburger {
+      display: none; cursor: pointer; flex-direction: column;
+      gap: 5px; padding: 8px; z-index: 200;
+    }
+    .nav-hamburger span {
+      width: 22px; height: 2px; background: var(--text-main);
+      border-radius: 2px; transition: all .3s ease;
+    }
+    .mobile-menu {
+      display: none; position: fixed; top: 0; left: 0;
+      width: 100%; height: 100vh; background: rgba(255,255,255,.97);
+      backdrop-filter: blur(24px); z-index: 150;
+      flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+    }
+    .mobile-menu.active { display: flex; }
+    .mobile-menu a {
+      font-size: 24px; font-weight: 600; color: var(--text-main);
+      letter-spacing: -.02em;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      padding-top: 220px; padding-bottom: 100px;
+      text-align: center; display: flex; flex-direction: column;
+      align-items: center; position: relative; z-index: 10;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 8px 20px; border-radius: 100px;
+      border: 1px solid rgba(255,255,255,.8);
+      font-size: 13px; font-weight: 600; color: var(--text-main);
+      margin-bottom: 40px;
+      background: rgba(255,255,255,.5); backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-badge-pulse {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent);
+      animation: pulseAccent 2s infinite;
+    }
+    .hero-headline {
+      font-size: 96px; font-weight: 700; line-height: 1.05;
+      letter-spacing: -.06em; color: var(--text-main);
+      margin-bottom: 32px; max-width: 1000px; text-wrap: balance;
+    }
+    .hero-headline span {
+      background: linear-gradient(135deg, var(--text-light), var(--text-muted));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-desc {
+      font-size: 20px; color: var(--text-muted); line-height: 1.6;
+      max-width: 680px; margin-bottom: 48px; font-weight: 500;
+      text-wrap: balance; letter-spacing: -.01em;
+    }
+    .hero-actions { display: flex; gap: 20px; justify-content: center; margin-bottom: 100px; }
+    .hero-media-wrapper {
+      width: 100%; max-width: 1200px; padding: 0 48px;
+      perspective: 1000px;
+    }
+    .hero-media {
+      width: 100%; aspect-ratio: 21/9;
+      border-radius: var(--radius-xl); overflow: hidden; position: relative;
+      border: 1px solid rgba(255,255,255,.6);
+      box-shadow: var(--shadow-lg); background: #000;
+    }
+    .hero-media img { width: 100%; height: 100%; object-fit: cover; opacity: .9; }
+    .hero-media::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,.4) 100%);
+    }
+    .play-button {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 96px; height: 96px; border-radius: 50%;
+      background: rgba(255,255,255,.2); backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 36px; cursor: pointer;
+      transition: all .4s cubic-bezier(.16,1,.3,1);
+      border: 1px solid rgba(255,255,255,.3); z-index: 10;
+      animation: pulseGlow 3s infinite;
+    }
+    .play-button:hover {
+      transform: translate(-50%,-50%) scale(1.1);
+      background: rgba(255,255,255,.3); border-color: rgba(255,255,255,.6);
+    }
+
+    /* ===== Logo Strip ===== */
+    .logo-strip {
+      padding: 80px 0; border-bottom: 1px solid var(--border-light);
+      position: relative; z-index: 10;
+    }
+    .logo-strip p {
+      text-align: center; font-size: 14px; font-weight: 600;
+      color: var(--text-light); text-transform: uppercase;
+      letter-spacing: .1em; margin-bottom: 40px;
+    }
+    .logos {
+      display: flex; justify-content: center; gap: 100px;
+      align-items: center; flex-wrap: wrap; opacity: .6; filter: grayscale(100%);
+    }
+    .logo-item {
+      font-size: 28px; font-weight: 700; letter-spacing: -.04em;
+      display: flex; align-items: center; gap: 10px; color: var(--text-main);
+    }
+
+    /* ===== Section (shared) ===== */
+    .section { padding: 160px 0; position: relative; z-index: 10; }
+    .section-header { text-align: center; margin-bottom: 100px; }
+    .section-title {
+      font-size: 48px; font-weight: 700; letter-spacing: -.05em;
+      color: var(--text-main); margin-bottom: 20px;
+    }
+    .section-subtitle {
+      font-size: 18px; font-weight: 500; color: var(--text-muted);
+      max-width: 640px; margin: 0 auto; line-height: 1.6; letter-spacing: -.01em;
+    }
+
+    /* ===== About / Stats ===== */
+    .stats-row {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 32px;
+      margin-top: 80px;
+    }
+    .stat-card {
+      background: var(--surface-solid); border: 1px solid var(--border-light);
+      border-radius: var(--radius-md); padding: 40px 32px;
+      text-align: center; box-shadow: var(--shadow-sm);
+      transition: all .4s ease;
+    }
+    .stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .stat-number {
+      font-size: 48px; font-weight: 800; letter-spacing: -.04em;
+      color: var(--text-main); margin-bottom: 8px;
+    }
+    .stat-label { font-size: 14px; color: var(--text-muted); font-weight: 500; }
+
+    /* ===== Pillars (3 cards) ===== */
+    .pillars-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 48px; }
+    .pillar-card {
+      background: var(--surface-solid); border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg); padding: 48px 40px;
+      box-shadow: var(--shadow-sm); transition: all .4s ease;
+      position: relative; overflow: hidden;
+    }
+    .pillar-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-md); border-color: var(--border); }
+    .pillar-card::before {
+      content: ""; position: absolute; top: 0; left: 0;
+      width: 100%; height: 4px;
+      background: linear-gradient(90deg, transparent, var(--text-light), transparent);
+      opacity: 0; transition: opacity .4s ease;
+    }
+    .pillar-card:hover::before { opacity: 1; }
+    .pillar-icon {
+      width: 56px; height: 56px; border-radius: 16px;
+      background: var(--bg-base); display: flex;
+      align-items: center; justify-content: center;
+      font-size: 24px; color: var(--text-main);
+      margin-bottom: 32px; border: 1px solid var(--border-light);
+      box-shadow: inset 0 2px 4px rgba(0,0,0,.02);
+    }
+    .pillar-card h3 {
+      font-size: 24px; font-weight: 600; color: var(--text-main);
+      margin-bottom: 16px; letter-spacing: -.03em;
+    }
+    .pillar-card p { font-size: 15px; color: var(--text-muted); line-height: 1.7; }
+
+    /* ===== Campus Bento Grid ===== */
+    .campus-bento {
+      display: grid; grid-template-columns: repeat(12,1fr);
+      grid-auto-rows: 340px; gap: 24px;
+    }
+    .bento-box {
+      border-radius: var(--radius-xl); overflow: hidden;
+      position: relative; background: var(--surface-solid);
+      border: 1px solid rgba(255,255,255,.6); box-shadow: var(--shadow-sm);
+    }
+    .bento-box img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .8s cubic-bezier(.16,1,.3,1);
+    }
+    .bento-box:hover img { transform: scale(1.04); }
+    .bento-overlay {
+      position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(to top, rgba(0,0,0,.6) 0%, rgba(0,0,0,0) 60%);
+      padding: 40px; display: flex; flex-direction: column;
+      justify-content: flex-end; pointer-events: none;
+    }
+    .bento-tag {
+      display: inline-block; padding: 6px 12px;
+      background: rgba(255,255,255,.2); backdrop-filter: blur(8px);
+      border-radius: 100px; border: 1px solid rgba(255,255,255,.3);
+      font-size: 11px; font-weight: 700; letter-spacing: .05em;
+      text-transform: uppercase; color: #fff;
+      margin-bottom: 12px; align-self: flex-start;
+    }
+    .bento-box h3 {
+      font-size: 28px; font-weight: 600; color: #fff;
+      letter-spacing: -.04em; text-shadow: 0 2px 8px rgba(0,0,0,.3);
+    }
+    .bento-large h3 { font-size: 36px; font-weight: 700; letter-spacing: -.05em; }
+    .bento-large { grid-column: span 8; grid-row: span 2; }
+    .bento-small-top { grid-column: span 4; }
+    .bento-small-bottom { grid-column: span 4; }
+
+    /* ===== Feature Split ===== */
+    .feature-split {
+      display: grid; grid-template-columns: 1.1fr .9fr;
+      gap: 120px; align-items: center;
+    }
+    .feature-image-wrapper {
+      position: relative; border-radius: var(--radius-xl);
+      overflow: hidden; background: var(--surface-solid);
+      border: 1px solid rgba(255,255,255,.8); box-shadow: var(--shadow-lg);
+    }
+    .feature-image-wrapper img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+    .feature-list { display: flex; flex-direction: column; gap: 56px; }
+    .feature-item { display: flex; gap: 24px; }
+    .f-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: var(--surface-solid); border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm); display: flex;
+      align-items: center; justify-content: center;
+      font-size: 22px; color: var(--text-main); flex-shrink: 0;
+    }
+    .f-content h4 {
+      font-size: 20px; font-weight: 600; color: var(--text-main);
+      margin-bottom: 10px; letter-spacing: -.03em;
+    }
+    .f-content p { font-size: 15px; color: var(--text-muted); line-height: 1.7; }
+
+    /* ===== Courses Grid ===== */
+    .courses-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; }
+    .course-card {
+      background: var(--surface-solid); border: 1px solid var(--border-light);
+      border-radius: var(--radius-md); overflow: hidden;
+      box-shadow: var(--shadow-sm); transition: all .4s ease;
+    }
+    .course-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .course-thumb {
+      width: 100%; aspect-ratio: 16/10; object-fit: cover;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .course-body { padding: 32px; }
+    .course-tag {
+      display: inline-block; padding: 4px 12px; border-radius: 100px;
+      background: var(--bg-base); border: 1px solid var(--border-light);
+      font-size: 11px; font-weight: 700; letter-spacing: .04em;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px;
+    }
+    .course-body h3 {
+      font-size: 22px; font-weight: 600; letter-spacing: -.03em;
+      color: var(--text-main); margin-bottom: 12px;
+    }
+    .course-body p { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+
+    /* ===== Comparison Table ===== */
+    .compare-table {
+      width: 100%; max-width: 900px; margin: 0 auto;
+      border-collapse: separate; border-spacing: 0;
+      border-radius: var(--radius-md); overflow: hidden;
+      box-shadow: var(--shadow-sm); border: 1px solid var(--border-light);
+    }
+    .compare-table th, .compare-table td {
+      padding: 20px 32px; text-align: left; font-size: 15px;
+    }
+    .compare-table thead th {
+      background: var(--primary); color: #fff; font-weight: 600;
+      letter-spacing: -.01em;
+    }
+    .compare-table thead th:first-child { border-radius: 0; }
+    .compare-table tbody tr { background: var(--surface-solid); }
+    .compare-table tbody tr:nth-child(even) { background: var(--bg-base); }
+    .compare-table tbody td { color: var(--text-muted); border-bottom: 1px solid var(--border-light); }
+    .compare-table tbody td:last-child { color: var(--text-main); font-weight: 600; }
+
+    /* ===== Testimonials ===== */
+    .testimonials-track-wrapper { overflow: hidden; position: relative; }
+    .testimonials-track {
+      display: flex; gap: 32px;
+      animation: marquee 40s linear infinite;
+      width: max-content;
+    }
+    .testimonial-card {
+      background: var(--surface-solid); border: 1px solid var(--border-light);
+      border-radius: var(--radius-md); padding: 40px;
+      min-width: 400px; max-width: 400px;
+      box-shadow: var(--shadow-sm); flex-shrink: 0;
+    }
+    .testimonial-stars { margin-bottom: 20px; color: var(--accent); font-size: 18px; }
+    .testimonial-card blockquote {
+      font-size: 15px; color: var(--text-muted); line-height: 1.7;
+      margin-bottom: 24px; font-style: italic;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 16px; }
+    .testimonial-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--bg-base); display: flex; align-items: center;
+      justify-content: center; font-weight: 700; font-size: 16px;
+      color: var(--text-muted); border: 1px solid var(--border-light);
+    }
+    .testimonial-name { font-size: 14px; font-weight: 600; color: var(--text-main); }
+    .testimonial-role { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+
+    /* ===== CTA ===== */
+    .cta-wrapper {
+      padding: 140px 0; margin: 60px 48px;
+      border-radius: var(--radius-xl); background: var(--surface-solid);
+      border: 1px solid rgba(255,255,255,.8); box-shadow: var(--shadow-lg);
+      text-align: center; position: relative; overflow: hidden; z-index: 10;
+    }
+    .cta-wrapper::before {
+      content: ""; position: absolute; top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle at center, rgba(240,240,250,.8) 0%, transparent 60%);
+      z-index: 0; pointer-events: none;
+    }
+    .cta-content { max-width: 640px; margin: 0 auto; position: relative; z-index: 10; }
+    .cta-title {
+      font-size: 56px; font-weight: 700; color: var(--text-main);
+      letter-spacing: -.05em; margin-bottom: 20px;
+    }
+    .cta-desc { font-size: 18px; color: var(--text-muted); margin-bottom: 48px; line-height: 1.6; }
+    .form-group {
+      display: flex; gap: 12px; max-width: 480px;
+      margin: 0 auto; padding: 8px;
+      background: rgba(255,255,255,.5); border: 1px solid var(--border);
+      border-radius: 100px; backdrop-filter: blur(12px);
+    }
+    .form-input {
+      flex: 1; background: transparent; border: none;
+      padding: 0 24px; color: var(--text-main); font-size: 15px;
+      font-family: var(--font-main); outline: none;
+    }
+    .form-input::placeholder { color: var(--text-light); }
+
+    /* ===== Footer ===== */
+    .footer {
+      padding: 100px 0 40px;
+      border-top: 1px solid var(--border-light);
+      position: relative; z-index: 10; background: var(--bg-base);
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 80px; margin-bottom: 100px;
+    }
+    .f-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .f-text { color: var(--text-muted); font-size: 14px; line-height: 1.7; max-width: 320px; }
+    .f-heading {
+      font-size: 13px; font-weight: 600; color: var(--text-main);
+      margin-bottom: 24px; text-transform: uppercase; letter-spacing: .05em;
+    }
+    .f-links { display: flex; flex-direction: column; gap: 16px; }
+    .f-link {
+      color: var(--text-muted); font-size: 14px;
+      transition: color .2s ease; font-weight: 500;
+    }
+    .f-link:hover { color: var(--text-main); }
+    .f-bottom {
+      border-top: 1px solid var(--border-light); padding-top: 40px;
+      display: flex; justify-content: space-between; align-items: center;
+      color: var(--text-light); font-size: 13px; font-weight: 500;
+    }
+    .f-social { display: flex; gap: 24px; }
+    .f-social a {
+      color: var(--text-muted); font-size: 18px;
+      transition: color .2s ease, transform .2s ease;
+    }
+    .f-social a:hover { color: var(--text-main); transform: translateY(-2px); }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1024px) {
+      .container { padding: 0 32px; }
+      .hero-headline { font-size: 64px; }
+      .hero-desc { font-size: 18px; }
+      .pillars-grid { grid-template-columns: 1fr; gap: 32px; }
+      .campus-bento { grid-template-columns: 1fr; grid-auto-rows: 280px; }
+      .bento-large, .bento-small-top, .bento-small-bottom { grid-column: span 1; grid-row: span 1; }
+      .feature-split { grid-template-columns: 1fr; gap: 60px; }
+      .feature-image-wrapper { order: -1; }
+      .feature-image-wrapper img { aspect-ratio: 16/9; }
+      .courses-grid { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: repeat(2,1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .compare-table th, .compare-table td { padding: 16px 20px; font-size: 14px; }
+      .section { padding: 100px 0; }
+      .section-title { font-size: 36px; }
+      .cta-title { font-size: 40px; }
+      .cta-wrapper { margin: 40px 24px; padding: 80px 24px; }
+      .hero-media-wrapper { padding: 0 24px; }
+    }
+
+    @media (max-width: 768px) {
+      .navbar { padding: 10px 16px; gap: 0; justify-content: space-between; }
+      .nav-links { display: none; }
+      .nav-action { display: none; }
+      .nav-hamburger { display: flex; }
+      .hero { padding-top: 160px; padding-bottom: 60px; }
+      .hero-headline { font-size: 44px; }
+      .hero-desc { font-size: 16px; max-width: 90%; }
+      .hero-actions { flex-direction: column; align-items: center; gap: 12px; }
+      .hero-media { aspect-ratio: 16/9; }
+      .play-button { width: 64px; height: 64px; font-size: 24px; }
+      .logos { gap: 40px; }
+      .logo-item { font-size: 20px; }
+      .stats-row { grid-template-columns: 1fr 1fr; gap: 16px; }
+      .stat-card { padding: 28px 20px; }
+      .stat-number { font-size: 36px; }
+      .section-header { margin-bottom: 60px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .f-bottom { flex-direction: column; gap: 20px; text-align: center; }
+      .testimonial-card { min-width: 300px; max-width: 300px; padding: 28px; }
+      .form-group { flex-direction: column; border-radius: var(--radius-md); padding: 12px; }
+      .form-input { padding: 12px 16px; }
+      .form-group .btn { width: 100%; }
+      .logo-strip { padding: 48px 0; }
+      .logo-strip p { margin-bottom: 24px; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 20px; }
+      .hero-headline { font-size: 36px; }
+      .section-title { font-size: 28px; }
+      .cta-title { font-size: 32px; }
+      .navbar-wrapper { top: 16px; }
+      .navbar { width: calc(100% - 32px); padding: 8px 16px; }
+      .bento-overlay { padding: 24px; }
+      .bento-box h3 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Mesh Background -->
+  <div class="animated-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="glass-overlay"></div>
+  </div>
+  <div class="noise"></div>
+
+  <!-- Navbar -->
+  <div class="navbar-wrapper animate-up">
+    <nav class="navbar">
+      <a href="#" class="nav-brand">
+        <div class="nav-brand-icon">
+          <img src="https://firebasestorage.googleapis.com/v0/b/banani-prod.appspot.com/o/reference-images%2F8e056dc8-fd7d-4774-babc-70c178b64f9b?alt=media&token=84cb6e8c-e2bf-45b1-9b9a-4a8fb932f76e" alt="Creators Pathshala" style="width:100%;height:100%;object-fit:cover" />
+        </div>
+        <div class="nav-brand-text">Creators Pathshala</div>
+      </a>
+      <div class="nav-links">
+        <a href="#programs" class="nav-link">Programs</a>
+        <a href="#campus" class="nav-link">Campus</a>
+        <a href="#curriculum" class="nav-link">Curriculum</a>
+        <a href="#mentors" class="nav-link">Mentors</a>
+        <a href="#about" class="nav-link">About</a>
+      </div>
+      <a href="#apply" class="nav-action">
+        Apply Now <iconify-icon icon="lucide:arrow-right"></iconify-icon>
+      </a>
+      <div class="nav-hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('active')">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#programs" onclick="document.getElementById('mobileMenu').classList.remove('active')">Programs</a>
+    <a href="#campus" onclick="document.getElementById('mobileMenu').classList.remove('active')">Campus</a>
+    <a href="#curriculum" onclick="document.getElementById('mobileMenu').classList.remove('active')">Curriculum</a>
+    <a href="#mentors" onclick="document.getElementById('mobileMenu').classList.remove('active')">Mentors</a>
+    <a href="#about" onclick="document.getElementById('mobileMenu').classList.remove('active')">About</a>
+    <a href="#apply" class="btn btn-solid" onclick="document.getElementById('mobileMenu').classList.remove('active')">Apply Now</a>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-badge animate-up">
+      <span class="hero-badge-pulse"></span>
+      Admissions open for 2026 Batch
+    </div>
+    <h1 class="hero-headline animate-up delay-1">
+      Learn. Create.<br /><span>Build your empire.</span>
+    </h1>
+    <p class="hero-desc animate-up delay-2">
+      Creators Pathshala is the premier practical film &amp; creator academy by
+      <strong>Nazarbattu Productions</strong>. We strip away the fluff so you can master
+      production, build your brand, and launch a real career.
+    </p>
+    <div class="hero-actions animate-up delay-3">
+      <a href="#apply" class="btn btn-solid">Start the Journey</a>
+      <a href="#campus" class="btn btn-outline">
+        <iconify-icon icon="lucide:play-circle" style="margin-right:8px;font-size:18px"></iconify-icon>
+        Watch Showreel
+      </a>
+    </div>
+    <div class="hero-media-wrapper animate-scale delay-4">
+      <div class="hero-media">
+        <img src="https://storage.googleapis.com/banani-generated-images/generated-images/434c07a5-e826-4a78-8f25-85a0e292fc4f.jpg" alt="Cinematic Set" />
+        <div class="play-button">
+          <iconify-icon icon="lucide:play" style="margin-left:6px"></iconify-icon>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Logo Strip -->
+  <section class="logo-strip reveal">
+    <div class="container">
+      <p>Mentors working at industry leaders</p>
+      <div class="logos">
+        <div class="logo-item"><iconify-icon icon="lucide:youtube"></iconify-icon> YouTube</div>
+        <div class="logo-item"><iconify-icon icon="lucide:instagram"></iconify-icon> Instagram</div>
+        <div class="logo-item"><iconify-icon icon="lucide:clapperboard"></iconify-icon> Top Studios</div>
+        <div class="logo-item"><iconify-icon icon="lucide:monitor-play"></iconify-icon> Media Brands</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Stats -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 class="section-title">Built by filmmakers,<br />for filmmakers.</h2>
+        <p class="section-subtitle">
+          Founded by filmmaker <strong>Ameen Khan</strong> and developed by
+          <strong>Nazarbattu Productions</strong>, Creators Pathshala is designed to train
+          the next generation of creators in the heart of <strong>Dehradun, India</strong>.
+        </p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card reveal">
+          <div class="stat-number">30+</div>
+          <div class="stat-label">Days Intensive Program</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-number">10+</div>
+          <div class="stat-label">Real Film Sets</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-number">1M+</div>
+          <div class="stat-label">Mentor Subscribers</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Hands-On Learning</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Pillars Section -->
+  <section class="section" id="programs">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 class="section-title">The complete architecture.</h2>
+        <p class="section-subtitle">
+          Everything you need to go from amateur to industry professional,
+          packed into one intensive, zero-fluff ecosystem.
+        </p>
+      </div>
+      <div class="pillars-grid">
+        <div class="pillar-card reveal">
+          <div class="pillar-icon"><iconify-icon icon="lucide:aperture" stroke-width="1.5"></iconify-icon></div>
+          <h3>Technical Mastery</h3>
+          <p>Immerse yourself in our meticulous curriculum. Master high-end cinematography, lighting logic, screenplay structure, and advanced editing pipelines on real sets.</p>
+        </div>
+        <div class="pillar-card reveal">
+          <div class="pillar-icon"><iconify-icon icon="lucide:bar-chart-3" stroke-width="1.5"></iconify-icon></div>
+          <h3>Digital Strategy</h3>
+          <p>Execution over theory. Decode modern algorithms, retention strategies, and hook structures to build massive, loyal audiences across all social platforms.</p>
+        </div>
+        <div class="pillar-card reveal">
+          <div class="pillar-icon"><iconify-icon icon="lucide:layers" stroke-width="1.5"></iconify-icon></div>
+          <h3>Post-Production</h3>
+          <p>Industry-standard workflows. Master the art of color grading, sound design, and VFX to elevate your production value to cinematic standards.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Campus Bento Grid -->
+  <section class="section" id="campus">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 class="section-title">Real sets. Real experience.</h2>
+        <p class="section-subtitle">
+          Step into professional environments built specifically for hands-on learning
+          in the Himalayan foothills. Courtroom, police station, market, hospital &mdash;
+          you shoot like real filmmakers.
+        </p>
+      </div>
+      <div class="campus-bento">
+        <div class="bento-box bento-large reveal">
+          <img src="https://storage.googleapis.com/banani-generated-images/generated-images/5d8ea32e-4791-4df3-867a-2a4d841b59a9.jpg" alt="Main Stage" />
+          <div class="bento-overlay">
+            <div class="bento-tag">Stage 01</div>
+            <h3>The Main Production Stage</h3>
+          </div>
+        </div>
+        <div class="bento-box bento-small-top reveal">
+          <img src="https://storage.googleapis.com/banani-generated-images/generated-images/eca8756b-57fa-45bc-bb4d-b49c919a657f.jpg" alt="Creator Studio" />
+          <div class="bento-overlay">
+            <div class="bento-tag">Set 02</div>
+            <h3>Creator Labs</h3>
+          </div>
+        </div>
+        <div class="bento-box bento-small-bottom reveal">
+          <img src="https://storage.googleapis.com/banani-generated-images/generated-images/77b4cd50-7f5f-41b1-ae39-d17ddc58dcaa.jpg" alt="Post Production" />
+          <div class="bento-overlay">
+            <div class="bento-tag">Facility</div>
+            <h3>Edit &amp; Grade Bays</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses Section -->
+  <section class="section" id="curriculum">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 class="section-title">Master the complete pipeline.</h2>
+        <p class="section-subtitle">
+          From picking up the camera to publishing your final cut &mdash; our courses cover
+          every skill a modern creator needs to thrive.
+        </p>
+      </div>
+      <div class="courses-grid">
+        <div class="course-card reveal">
+          <img class="course-thumb" src="https://storage.googleapis.com/banani-generated-images/generated-images/434c07a5-e826-4a78-8f25-85a0e292fc4f.jpg" alt="Cinematography" />
+          <div class="course-body">
+            <div class="course-tag">Core</div>
+            <h3>Cinematography</h3>
+            <p>Master camera operation, framing, movement, and lighting with professional cinema cameras on real sets.</p>
+          </div>
+        </div>
+        <div class="course-card reveal">
+          <img class="course-thumb" src="https://storage.googleapis.com/banani-generated-images/generated-images/8bf34bc9-bc61-4ab1-a662-19702cf91866.jpg" alt="Acting & Direction" />
+          <div class="course-body">
+            <div class="course-tag">Core</div>
+            <h3>Acting &amp; Direction</h3>
+            <p>Learn the craft of performance, blocking, and directorial vision from acclaimed working directors.</p>
+          </div>
+        </div>
+        <div class="course-card reveal">
+          <img class="course-thumb" src="https://storage.googleapis.com/banani-generated-images/generated-images/77b4cd50-7f5f-41b1-ae39-d17ddc58dcaa.jpg" alt="Editing & Post" />
+          <div class="course-body">
+            <div class="course-tag">Core</div>
+            <h3>Editing &amp; Post-Production</h3>
+            <p>Industry-standard video editing, color grading, sound design, and VFX workflows that elevate your content.</p>
+          </div>
+        </div>
+        <div class="course-card reveal">
+          <img class="course-thumb" src="https://storage.googleapis.com/banani-generated-images/generated-images/eca8756b-57fa-45bc-bb4d-b49c919a657f.jpg" alt="Scriptwriting" />
+          <div class="course-body">
+            <div class="course-tag">Elective</div>
+            <h3>Scriptwriting</h3>
+            <p>Structure stories, write compelling dialogue, and develop screenplays that captivate audiences.</p>
+          </div>
+        </div>
+        <div class="course-card reveal">
+          <img class="course-thumb" src="https://storage.googleapis.com/banani-generated-images/generated-images/5d8ea32e-4791-4df3-867a-2a4d841b59a9.jpg" alt="Content Creation" />
+          <div class="course-body">
+            <div class="course-tag">Elective</div>
+            <h3>Social Media &amp; Content</h3>
+            <p>Decode algorithms, build loyal audiences, and monetize your personal brand across YouTube, Instagram &amp; more.</p>
+          </div>
+        </div>
+        <div class="course-card reveal">
+          <img class="course-thumb" src="https://storage.googleapis.com/banani-generated-images/generated-images/434c07a5-e826-4a78-8f25-85a0e292fc4f.jpg" alt="Production" />
+          <div class="course-body">
+            <div class="course-tag">Elective</div>
+            <h3>Production Management</h3>
+            <p>Learn pre-production planning, budgeting, crew management, and the logistics of running a professional shoot.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Split (Why Different) -->
+  <section class="section" id="mentors">
+    <div class="container">
+      <div class="feature-split">
+        <div class="feature-list reveal">
+          <h2 class="section-title" style="text-align:left;margin-bottom:20px">
+            Education focused<br />on action.
+          </h2>
+          <p class="section-subtitle" style="text-align:left;margin:0 0 56px 0;max-width:500px">
+            We stripped away the traditional fluff to give you exactly what you need
+            to succeed in the modern media landscape.
+          </p>
+          <div class="feature-item">
+            <div class="f-icon"><iconify-icon icon="lucide:unlock" stroke-width="1.5"></iconify-icon></div>
+            <div class="f-content">
+              <h4>No Degree Required</h4>
+              <p>We value raw talent and passion over paper certificates. Anyone with the drive to create can join our intensive programs.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="f-icon"><iconify-icon icon="lucide:users" stroke-width="1.5"></iconify-icon></div>
+            <div class="f-content">
+              <h4>Industry Mentors</h4>
+              <p>Learn directly from working Directors of Photography, successful 1M+ subscriber YouTubers, and acclaimed Directors.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="f-icon"><iconify-icon icon="lucide:camera" stroke-width="1.5"></iconify-icon></div>
+            <div class="f-content">
+              <h4>Equipment Access</h4>
+              <p>Direct, hands-on access to professional cinema cameras, high-end lenses, and advanced lighting rigs from day one.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="f-icon"><iconify-icon icon="lucide:mountain" stroke-width="1.5"></iconify-icon></div>
+            <div class="f-content">
+              <h4>Himalayan Campus</h4>
+              <p>Based in Dehradun with natural shooting environments, mountain backdrops, and a fully built-out studio campus.</p>
+            </div>
+          </div>
+        </div>
+        <div class="feature-image-wrapper reveal">
+          <img src="https://storage.googleapis.com/banani-generated-images/generated-images/8bf34bc9-bc61-4ab1-a662-19702cf91866.jpg" alt="Filmmaker" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Table -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 class="section-title">Not your typical film school.</h2>
+        <p class="section-subtitle">
+          See how Creators Pathshala breaks the mold of traditional film education.
+        </p>
+      </div>
+      <table class="compare-table reveal">
+        <thead>
+          <tr>
+            <th>Traditional Film School</th>
+            <th>Creators Pathshala</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Theory-heavy lectures</td><td>100% practical, hands-on training</td></tr>
+          <tr><td>Classroom-based learning</td><td>Real film set shooting from Day 1</td></tr>
+          <tr><td>Limited industry exposure</td><td>Direct mentorship from working filmmakers</td></tr>
+          <tr><td>Academic, degree-focused</td><td>Creator economy &amp; career focused</td></tr>
+          <tr><td>2&ndash;4 year programs</td><td>Intensive 30-day deep-dive batches</td></tr>
+          <tr><td>Outdated equipment</td><td>Professional cinema cameras &amp; gear</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section" style="padding-top:40px">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 class="section-title">From our creators.</h2>
+        <p class="section-subtitle">
+          Hear what our students have to say about their transformation
+          at Creators Pathshala.
+        </p>
+      </div>
+    </div>
+    <div class="testimonials-track-wrapper">
+      <div class="testimonials-track">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+          </div>
+          <blockquote>"In 30 days I learned more about filmmaking than I did in an entire semester at my previous college. The hands-on approach is unmatched."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">RK</div>
+            <div>
+              <div class="testimonial-name">Rahul Kumar</div>
+              <div class="testimonial-role">Batch 2025 &middot; Cinematographer</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+          </div>
+          <blockquote>"The real sets blew my mind. Shooting in a courtroom, a hospital &mdash; it felt like being on a real production. I left camera-ready for the industry."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">PS</div>
+            <div>
+              <div class="testimonial-name">Priya Sharma</div>
+              <div class="testimonial-role">Batch 2025 &middot; Content Creator</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+          </div>
+          <blockquote>"The mentors aren't professors &mdash; they're working filmmakers and YouTubers. Getting real feedback from people who actually create content daily changed everything."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">AV</div>
+            <div>
+              <div class="testimonial-name">Arjun Verma</div>
+              <div class="testimonial-role">Batch 2025 &middot; Director</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+          </div>
+          <blockquote>"I came in as an Instagram creator and left as a filmmaker. The Dehradun campus surrounded by mountains is incredible for outdoor shoots."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">NJ</div>
+            <div>
+              <div class="testimonial-name">Neha Joshi</div>
+              <div class="testimonial-role">Batch 2025 &middot; YouTuber</div>
+            </div>
+          </div>
+        </div>
+        <!-- Duplicate for seamless marquee -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+          </div>
+          <blockquote>"In 30 days I learned more about filmmaking than I did in an entire semester at my previous college. The hands-on approach is unmatched."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">RK</div>
+            <div>
+              <div class="testimonial-name">Rahul Kumar</div>
+              <div class="testimonial-role">Batch 2025 &middot; Cinematographer</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+          </div>
+          <blockquote>"The real sets blew my mind. Shooting in a courtroom, a hospital &mdash; it felt like being on a real production. I left camera-ready for the industry."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">PS</div>
+            <div>
+              <div class="testimonial-name">Priya Sharma</div>
+              <div class="testimonial-role">Batch 2025 &middot; Content Creator</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+          </div>
+          <blockquote>"The mentors aren't professors &mdash; they're working filmmakers and YouTubers. Getting real feedback from people who actually create content daily changed everything."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">AV</div>
+            <div>
+              <div class="testimonial-name">Arjun Verma</div>
+              <div class="testimonial-role">Batch 2025 &middot; Director</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+            <iconify-icon icon="lucide:star"></iconify-icon>
+          </div>
+          <blockquote>"I came in as an Instagram creator and left as a filmmaker. The Dehradun campus surrounded by mountains is incredible for outdoor shoots."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">NJ</div>
+            <div>
+              <div class="testimonial-name">Neha Joshi</div>
+              <div class="testimonial-role">Batch 2025 &middot; YouTuber</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-wrapper reveal" id="apply">
+    <div class="cta-content">
+      <h2 class="cta-title">Ready to start?</h2>
+      <p class="cta-desc">
+        Seats for the next 30-Day Intensive Batch are extremely limited.
+        Secure your spot and transform your passion into a profession.
+      </p>
+      <div class="form-group">
+        <input type="email" class="form-input" placeholder="Enter your email address..." />
+        <div class="btn btn-solid" style="padding:14px 32px">Apply Now</div>
+      </div>
+      <p style="margin-top:32px;font-size:14px;color:var(--text-muted)">
+        Questions? Call Admissions at
+        <strong style="color:var(--text-main);font-weight:600">+91-9557851851</strong>
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="f-brand">
+            <div style="width:36px;height:36px;border-radius:50%;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1)">
+              <img src="https://firebasestorage.googleapis.com/v0/b/banani-prod.appspot.com/o/reference-images%2F8e056dc8-fd7d-4774-babc-70c178b64f9b?alt=media&token=84cb6e8c-e2bf-45b1-9b9a-4a8fb932f76e" alt="Logo" style="width:100%;height:100%;object-fit:cover" />
+            </div>
+            <div style="font-size:16px;font-weight:700;letter-spacing:-.04em">Creators Pathshala</div>
+          </div>
+          <p class="f-text">
+            The premier practical film and creator academy by Nazarbattu Productions.
+            Learn the rules, break them, and build a career.
+          </p>
+        </div>
+        <div>
+          <div class="f-heading">Explore</div>
+          <div class="f-links">
+            <a href="#programs" class="f-link">Programs</a>
+            <a href="#curriculum" class="f-link">Curriculum</a>
+            <a href="#campus" class="f-link">Campus</a>
+            <a href="#mentors" class="f-link">Mentors</a>
+          </div>
+        </div>
+        <div>
+          <div class="f-heading">Legal</div>
+          <div class="f-links">
+            <a href="#" class="f-link">Privacy Policy</a>
+            <a href="#" class="f-link">Terms of Service</a>
+            <a href="#" class="f-link">Refund Policy</a>
+          </div>
+        </div>
+        <div>
+          <div class="f-heading">Locations</div>
+          <div class="f-links">
+            <span class="f-link" style="cursor:default">Noida (Head Office)</span>
+            <span class="f-link" style="cursor:default">Dehradun (Campus)</span>
+          </div>
+        </div>
+      </div>
+      <div class="f-bottom">
+        <div>&copy; 2026 Creators Pathshala. All rights reserved.</div>
+        <div class="f-social">
+          <a href="#"><iconify-icon icon="lucide:instagram"></iconify-icon></a>
+          <a href="#"><iconify-icon icon="lucide:twitter"></iconify-icon></a>
+          <a href="#"><iconify-icon icon="lucide:youtube"></iconify-icon></a>
+          <a href="#"><iconify-icon icon="lucide:linkedin"></iconify-icon></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Intersection Observer for scroll reveal -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+      document.querySelectorAll('.reveal').forEach(function(el) {
+        observer.observe(el);
+      });
+
+      // Smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+        a.addEventListener('click', function(e) {
+          var target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
